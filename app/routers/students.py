@@ -1,11 +1,11 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 
-router = APIRouter()
+router = APIRouter(prefix="/students")
 
-@router.get("/students")
-def get_students():
-    return {"message" : "All students"}
-
-@router.get("/students/{student_id}")
-def get_student(student_id: int):
-    return {"student_id": student_id}
+@router.get("/")
+def get_students(year:int, department: str=Query(min_length=3),limit: int=Query(default=10,ge=1,le=100)):
+    return {
+        "department": department,
+        "year": year,
+        "limit": limit
+    }
