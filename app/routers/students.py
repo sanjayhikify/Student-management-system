@@ -1,10 +1,14 @@
 from fastapi import APIRouter, Query
-from app.schemas.students import StudentCreate
+from app.schemas.students import StudentCreate,StudentResponse
 router = APIRouter(prefix="/students")
 
-@router.post("/")
+@router.post("/",response_model= StudentResponse)
 def create_student(student: StudentCreate):
     return {
-        "message": "Student created successfully",
-        "student": student
+        "id":1,
+        "name":student.name,
+        "email":student.email,
+        "age":student.age,
+        "department":student.department,
+        "password": "secret123"
     }
