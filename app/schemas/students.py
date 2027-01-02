@@ -1,4 +1,4 @@
-from pydantic import BaseModel,Field, EmailStr
+from pydantic import BaseModel, ConfigDict, Field, EmailStr
 
 class StudentCreate(BaseModel):
     name: str = Field(min_length=3,max_length=50)
@@ -8,6 +8,8 @@ class StudentCreate(BaseModel):
 
 
 class StudentResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id:int
     name:str
     email:str
